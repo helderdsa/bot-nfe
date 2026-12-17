@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Virtual environments
+.venv/
+venv/
+venv_win/
+env/
+ENV/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Generated reports and logs
+relatorio_nf_*.xlsx
+*.log
+
+# PyInstaller build artifacts
+/build/
+/dist/

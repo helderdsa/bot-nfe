@@ -358,15 +358,21 @@ def run_bot(start_date: str, end_date: str, cancel_event: threading.Event, log: 
                     wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".btnAcesso")))
                     time.sleep(0.5)
                     driver.find_element(By.CSS_SELECTOR, ".btnAcesso").click()
+
+                    wait.until(EC.presence_of_element_located((By.ID, "DataCompetencia")))
+                    time.sleep(0.5)
+                    driver.find_element(By.ID, "DataCompetencia").send_keys(_fmt_date(transaction.get("date_payment", "")))
+
+                    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "body")))
+                    time.sleep(0.5)
+                    driver.find_element(By.CSS_SELECTOR, "body").click()
+                    driver.find_element(By.CSS_SELECTOR, "body").click()
                     
                     wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".radiobutton")))
                     time.sleep(0.5)
                     radio_options = driver.find_elements(By.CSS_SELECTOR, ".radiobutton")
                     radio_options[0].find_element(By.CSS_SELECTOR, "label").click()
                     
-                    wait.until(EC.presence_of_element_located((By.ID, "DataCompetencia")))
-                    time.sleep(0.5)
-                    driver.find_element(By.ID, "DataCompetencia").send_keys(_fmt_date(transaction.get("date_payment", "")))
 
                     wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "body")))
                     time.sleep(0.5)
@@ -479,6 +485,8 @@ def run_bot(start_date: str, end_date: str, cancel_event: threading.Event, log: 
                     time.sleep(0.5)
                     driver.find_element(By.CSS_SELECTOR, "div.radiobutton > label").click()
 
+
+
                     wait.until(EC.presence_of_element_located((By.ID, "ServicoPrestado_CodigoNBS_chosen")))
                     time.sleep(0.5)
                     driver.find_element(By.ID, "ServicoPrestado_CodigoNBS_chosen").click()
@@ -491,6 +499,38 @@ def run_bot(start_date: str, end_date: str, cancel_event: threading.Event, log: 
                     input.send_keys("113012000")
                     time.sleep(0.5)
                     input.send_keys(Keys.ENTER)
+
+
+
+                    wait.until(EC.presence_of_element_located((By.ID, "ServicoPrestado_CodigoSituacaoTributaria_chosen")))
+                    time.sleep(0.5)
+                    driver.find_element(By.ID, "ServicoPrestado_CodigoSituacaoTributaria_chosen").click()
+
+                    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#ServicoPrestado_CodigoSituacaoTributaria_chosen .chosen-drop .chosen-search > input")))
+                    time.sleep(0.5)
+                    input = driver.find_element(By.CSS_SELECTOR, "#ServicoPrestado_CodigoSituacaoTributaria_chosen .chosen-drop .chosen-search > input")
+                    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", input)
+                    input.click()
+                    input.send_keys("200")
+                    time.sleep(0.5)
+                    input.send_keys(Keys.ENTER)
+
+
+
+                    wait.until(EC.presence_of_element_located((By.ID, "ServicoPrestado_CodigoClassificacaoTributaria_chosen")))
+                    time.sleep(0.5)
+                    driver.find_element(By.ID, "ServicoPrestado_CodigoClassificacaoTributaria_chosen").click()
+
+                    wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#ServicoPrestado_CodigoClassificacaoTributaria_chosen .chosen-drop .chosen-search > input")))
+                    time.sleep(0.5)
+                    input = driver.find_element(By.CSS_SELECTOR, "#ServicoPrestado_CodigoClassificacaoTributaria_chosen .chosen-drop .chosen-search > input")
+                    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", input)
+                    input.click()
+                    input.send_keys("200052")
+                    time.sleep(0.5)
+                    input.send_keys(Keys.ENTER)
+
+
 
                     wait.until(EC.presence_of_element_located((By.ID, "ServicoPrestado_CodigoIndOp_chosen")))
                     time.sleep(0.5)
